@@ -1,11 +1,10 @@
 package com.example.ms_jugadores.model;
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.Email;
-import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import lombok.ToString;
 
 @Entity
 @Table(name = "jugadores")
@@ -18,10 +17,14 @@ public class Jugador {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @NotBlank(message = "El nombre es obligatorio")
+    @Column(nullable = false)
     private String nombre;
 
-    @NotBlank(message = "El correo es obligatorio")
-    @Email(message = "El correo no es válido")
+    @Column(nullable = false, unique = true)
     private String correo;
+
+    /** Hash BCrypt de la contraseña. Nunca se guarda ni se devuelve en texto plano. */
+    @Column(nullable = false)
+    @ToString.Exclude
+    private String contrasena;
 }
