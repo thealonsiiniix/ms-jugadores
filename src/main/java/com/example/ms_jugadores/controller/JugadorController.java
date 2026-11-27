@@ -55,4 +55,8 @@ public class JugadorController {
         }
         return ResponseEntity.notFound().build();
     }
+    @GetMapping("/hola_mundo")
+    public String hola_mundo(){
+        return "hola_mundo";
+    }
 }
