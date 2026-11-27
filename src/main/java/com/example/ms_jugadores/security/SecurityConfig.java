@@ -27,8 +27,9 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable())
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                        // Registro y login son públicos; /error permite que se vean los códigos 400/409 reales
-                        .requestMatchers("/api/v1/auth/**", "/error").permitAll()
+                        // Registro y login son públicos; /error permite que se vean los códigos 400/409 reales;
+                        // /health lo usa el despliegue para comprobar que el servicio está arriba
+                        .requestMatchers("/api/v1/auth/**", "/error", "/health").permitAll()
                         .anyRequest().authenticated())
                 .exceptionHandling(e -> e.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
                 // El filtro se crea aquí (no como @Bean) para que no se registre dos veces.
